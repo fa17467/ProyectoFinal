@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca</title>
+  <link rel="stylesheet" href="style.css">
+   <link href="https://fonts.googleapis.com/css2?family=Merienda&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <p class="curso">Programación Web · Proyecto Final</p>
+      <h1>Biblioteca</h1>
+      <section>
+            <form id="autenticacion">
+                <label for="usuario">Usuario</label>
+                <input id="usuario" type="email">
+                
+                <label for="contraseña">Contraseña</label>
+                <input id="contraseña" type="password">
+                <button id="btn-sign" type="submit">Iniciar sesión</button>
+                <button id="btn-logout" type="button">Cerrar sesión</button>
+                <p id="mensajeuno"></p>
+            </form>
+        </section>
+    </header>
+    <input id="buscar-libro" type="search" placeholder="Buscar por título, autor o editorial...">
+    <section class="estadisticas" aria-label="Resumen del inventario">
+      <div><span>Prestados</span><strong id="total-prestados">0</strong></div>
+      <div><span>Devueltos</span><strong id="total-devueltos">0</strong></div>
+      <div><span>Total</span><strong id="total-libros">0</strong></div>
+    </section>
+
+    <section class="contenido">
+      <section class="panel">
+        <h2 id="titulo-formulario">Agregar libro</h2>
+        <p>Completa todos los campos.</p>
+
+        <form id="formulario-libros" novalidate>
+          <label for="nombre_libro">Nombre_Libro</label>
+          <input id="nombre_libro" type="text">
+
+          <label for="nombre_autor">Nombre_autor</label>
+          <input id="nombre_autor" type="text">
+
+          <label for="editorial">Editorial</label>
+          <input id="editorial" type="text">
+
+          <button id="boton-guardar" type="submit">Agregar libro</button>
+          <button id="boton-cancelar" class="secundario" type="button" hidden>Cancelar edición</button>
+        </form>
+
+        <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel panel-tabla">
+        <h2>Libros registrados</h2>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>id</th>
+                <th>created_at</th>
+                <th>nombre_libro</th>
+                <th>nombre_autor</th>
+                <th>editorial</th>
+              </tr>
+            </thead>
+            <tbody id="lista-libros"></tbody>
+          </table>
+        </div>
+        <p id="estado-vacio" class="estado-vacio" hidden>No hay libros registrados.</p>
+        <button id="boton-recargar">Boton recargar</button>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

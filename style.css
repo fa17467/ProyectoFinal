@@ -1,0 +1,306 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #e86d6d;
+  background-color: #ebcc9c;
+  font-family: "Merienda", cursive;
+  font-size: 25px;
+}
+
+
+.contenedor {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 32px 0;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.encabezado {
+  margin-bottom: 24px;
+}
+
+.curso {
+  margin: 0 0 6px;
+  color: #ea56ad;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: 50px;
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.encabezado p:last-child,
+.panel>p {
+  color: #f78c8c;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.estadisticas div {
+  padding: 18px;
+  border: 1px solid #f5b556;
+  background-color: #fff;
+  border-radius: 15px;
+}
+
+.estadisticas span {
+  display: block;
+  margin-bottom: 8px;
+  color: #e97e2c;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.estadisticas strong {
+  font-size: 26px;
+}
+
+.contenido {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+}
+
+.panel {
+  padding: 22px;
+  border: 1px solid #f48fc0;
+  background-color: #fff;
+  border-radius: 18px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+label {
+  margin-top: 7px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #b8bec6;
+  font: inherit;
+  border-radius: 15px;
+  font-size: 20px;
+}
+
+input:focus {
+  border-color: #f180cb;
+  outline: 2px solid #e0bad1;
+}
+
+button {
+  margin-top: 12px;
+  padding: 10px 15px;
+  border: 0;
+  color: #fff;
+  background-color: #f9a14f;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+button:hover {
+  background-color: #f8ac4a;
+}
+
+.mensaje {
+  min-height: 22px;
+  margin: 14px 0 0;
+  font-size: 18px;
+}
+
+.mensaje.error {
+  color: #b42318;
+}
+
+.mensaje.exito {
+  color: #29823f;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #fccf77;
+}
+
+th {
+  color: #ee824b;
+  background-color: #f7f7f7;
+  font-size: 22px;
+}
+
+td {
+  font-size: 18px;
+}
+
+.estado-vacio {
+  padding: 28px 10px;
+  color: #aa2f06;
+  text-align: center;
+}
+
+.experimento {
+  margin-top: 20px;
+  padding: 16px;
+  border-left: 4px solid #ff9900;
+  background-color: #e8f3ee;
+  line-height: 1.5;
+}
+
+footer {
+  margin-top: 24px;
+  color: #613706;
+  font-size: 13px;
+  text-align: center;
+}
+
+
+.editar {
+  width: 90px;
+  padding: 7px 10px;
+  font-size: 13px;
+  margin: 0 0 8px 0;
+  background-color:rgb(133, 146, 58)
+}
+
+.editar:hover {
+  background-color: rgb(47, 91, 22);
+}
+.eliminar {
+  width: 90px;
+  padding: 7px 10px;
+  font-size: 13px;
+  margin: 0;
+  background-color:rgb(149, 41, 41)
+}
+.eliminar:hover {
+  background-color: #e53226;
+}
+
+
+@media (max-width: 800px) {
+  .contenido {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .contenedor {
+    width: 94%;
+    padding: 20px 0;
+  }
+
+  .estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
+#mensajeuno {
+  margin-top: 10px;
+  color: #930e5b; 
+  font-size: 22px; 
+}
+
+#buscar-libro {
+  margin-bottom: 20px;
+}
+
+#usuario {
+  width: 100%;
+  max-width: 300px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  font-size: 20px;
+  border: 2px solid pink;
+}
+
+#usuario:hover {
+  border-color:rgb(235, 14, 102);
+}
+
+input[type="password"] {
+  width: 100%;
+  max-width: 300px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  font-size: 20px;
+  border: 2px solid pink;
+}
+
+input[type="password"]:hover {
+  border-color:rgb(235, 14, 102);
+}
+
+#btn-sign, 
+#btn-logout {
+  width: 100%;
+  max-width: 250px; 
+  padding: 10px 14px;
+  border-radius: 15px;
+  box-sizing: border-box;
+  font-size: 18px;
+}
+
+#buscar-libro {
+  width: 100%;
+  max-width: 300px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border-radius: 20px;
+  font-size: 17px;
+}
+
+#buscar-libro:hover {
+  border-color:rgb(235, 14, 102);
+}
+
+.panel > p {
+  color: #ed9b64;
+  font-size: 18px;
+}
