@@ -307,10 +307,10 @@ input[type="password"]:hover {
 
 @media (max-width: 800px) {
   .panel:has(form) {
-    max-width: 420px;
+    justify-self: start;
+    max-width: 340px;
     width: 100%;
     margin-left: 0;
-    margin-right: auto;
   }
 }
 
