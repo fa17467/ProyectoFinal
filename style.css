@@ -304,3 +304,12 @@ input[type="password"]:hover {
   color: #ed9b64;
   font-size: 18px;
 }
+
+@media (max-width: 800px) {
+  .panel:has(form) {
+    max-width: 420px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
