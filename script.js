@@ -104,25 +104,19 @@ function actualizarEstadoFormulario(bloqueado) {
   if (botonCancelar) {
     botonCancelar.disabled = bloqueado;
   }
-  if(inputBuscar) {
+  if(inputBuscar)
     inputBuscar.disabled = bloqueado;
   }
 }
 
-function actualizarEstadisticas(existentes, prestados = []) {
-  const idsPrestados = new Set(prestados.map((p) => Number(p.id_libros)));
-
-  const devueltos = existentes.filter(
-    (libro) => !idsPrestados.has(Number(libro.id))
-  );
-
-  totalPrestados.textContent = prestados.length;
-  totalDevueltos.textContent = devueltos.length;
-  totalLibros.textContent = existentes.length; 
-}
-
-
 async function cargarEstadisticas(existentes) {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  if (!session) {
+    actualizarEstadisticas(existentes, []);
+    return;
+  }
+
   const { data, error } = await supabaseClient
     .from("libros_prestados")
     .select("*");
@@ -131,9 +125,30 @@ async function cargarEstadisticas(existentes) {
     prestamosActuales = data;
   }
 
-  actualizarEstadisticas(existentes, []);
   actualizarEstadisticas(existentes, prestamosActuales);
 }
+
+async function actualizarEstadisticas(existentes, prestados = []) {
+  const { data: { session } } = await supabaseClient.auth.getSession();
+
+  if (!session) {
+    totalPrestados.textContent = "0";
+    totalDevueltos.textContent = "0";
+    totalLibros.textContent = "0";
+    return;
+  }
+
+  const idsPrestados = new Set(prestados.map((p) => Number(p.id_libros)));
+
+  const devueltos = existentes.filter(
+    (libro) => !idsPrestados.has(Number(libro.id))
+  );
+
+  totalPrestados.textContent = prestados.length;
+  totalDevueltos.textContent = devueltos.length;
+  totalLibros.textContent = existentes.length;
+}
+
 
 function mostrarLibros(libros_existentes) {
   cuerpoTabla.replaceChildren();
