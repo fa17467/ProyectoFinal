@@ -107,7 +107,6 @@ function actualizarEstadoFormulario(bloqueado) {
   if(inputBuscar)
     inputBuscar.disabled = bloqueado;
   }
-}
 
 function actualizarEstadisticas(existentes, prestados = []) {
   const idsPrestados = new Set(prestados.map((p) => Number(p.id_libros)));
